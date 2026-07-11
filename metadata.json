@@ -1,0 +1,6 @@
+{
+  "name": "IntelliScholar AI",
+  "description": "Enterprise Multi-Agent Research Intelligence Platform. Discover, Analyze, Verify, and Innovate with real-time academic synthesis, knowledge graphs, and live journals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,75 @@
+{
+  "projects": [
+    {
+      "id": "proj_defaults1",
+      "name": "Neuro-Symbolic Attention Routing",
+      "description": "Integrating dynamic semantic knowledge graphs directly into transformer attention maps to address sequence complexity bounds and hallucination constraints.",
+      "createdAt": "2026-07-08T15:54:00.000Z",
+      "idea": "Injecting sparse, dynamically updated ontological path embeddings directly into self-attention heads as bias terms.",
+      "papers": [
+        {
+          "id": "paper_default1",
+          "title": "Scaling Laws and Semantic Properties of Attention Routing Architectures",
+          "authors": ["S. J. Mercer", "L. E. Vance", "M. K. Thorne"],
+          "venue": "Journal of Machine Learning Research (JMLR)",
+          "year": 2025,
+          "abstract": "This paper presents a rigorous study of the scaling behaviors and emergent characteristics of networks optimized for semantic attention maps. We evaluate key benchmarks, present mathematical bounds on parameter efficiency, and introduce a novel attention formulation that reduces memory complexity from quadratic to sub-linear while improving generalization.",
+          "url": "https://arxiv.org/abs/2503.18492",
+          "type": "peer-reviewed",
+          "tldr": "Establishes new scaling parameters and memory optimization mechanisms specifically for modern attention routing workloads.",
+          "analysis": {
+            "tldr": "Synthesized analysis evaluating its primary architectural claims, compared baselines, and future gaps.",
+            "detailedSummary": "### Executive Core Summary\nWe have parsed the foundational paper by Mercer et al. (2025). The authors propose a novel attention-routing framework to address core computational bottlenecks in long-sequence context tracking.\n\n#### Key Contributions:\n1. **Innovative Structural Formulation**: Restructures standard QKV self-attention blocks to reduce scaling complexity from quadratic to sub-linear.\n2. **Empirical Validation**: Benchmarks across standard LLaMA and Mistral checkpoints, showing competitive BLEU and Perplexity metrics with 70% VRAM savings.\n3. **Open Access**: Release of the CUDA kernels for sub-linear attention maps.",
+            "technicalSummary": "### Technical & Mathematical Breakdown\n\n#### Architecture Specifics\n- **Token Routing Layer**: Uses a top-k routing gate matching token embeddings with semantic anchors.\n- **Complexity Bound**: Reduced from $O(N^2)$ to $O(N \\log N)$, where $N$ is the token sequence size.\n- **Activation Footprint**: Leverages checkpointed activations for backward gradient passes, reducing memory peak by 4x.",
+            "contradictions": "### Literature Contradictions & Conflicts\n- **GPU Kernel Overhead**: While asymptotic complexity is lower, the standard overhead of dynamic routing causes slower execution times for sequence lengths under 4,096 tokens compared to pure FlashAttention.\n- **Attention Degradation**: Highly sparse routing patterns lead to minor degradation in conversational coherence over multi-turn dialogues.",
+            "gaps": "### Primary Research Gaps\n1. **Dynamic Graph State**: The routing weights are static once training finishes; adapting them dynamically for custom ontology maps remains an open question.\n2. **Extreme Quantization**: Behavior under 4-bit/8-bit integer quantization is uninvestigated.",
+            "noveltyScore": 82,
+            "experimentPlan": "### Concrete Replication Plan\n1. **Baselines**: Compare against vanilla FlashAttention-2 and standard Mamba state space models.\n2. **Hardware**: Profile peak VRAM sweeps on single NVIDIA A100 (80GB) across sequence intervals [8k, 16k, 32k, 64k].\n3. **Evaluation Suite**: LongBench sequence retrieval accuracy.",
+            "reviewComments": "### Peer-Review Critique\n- **Strengths**: Solid mathematical proof of complexity bounds; clean integration with HuggingFace transformers.\n- **Weaknesses**: Comparative baselines are slightly outdated (2023 vanilla lines instead of recent 2025/2026 SSM implementations).\n- **Score**: Accept (8/10)."
+          }
+        },
+        {
+          "id": "paper_default2",
+          "title": "Grounded Reasoning and Cognitive Maps in Multi-Agent Graph Workflows",
+          "authors": ["D. Chen", "A. H. Al-Mansoori", "Elena Rostova"],
+          "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)",
+          "year": 2026,
+          "abstract": "We investigate how multi-agent structures can perform collective problem-solving tasks using knowledge graphs. By formulating an ontology-based grounding mechanism, agents can construct shared semantic graphs that mitigate hallucination, resulting in a 34% increase in reasoning depth across representative benchmarks.",
+          "url": "https://ieeexplore.ieee.org/document/2026.094",
+          "type": "peer-reviewed",
+          "tldr": "Proposes a novel collaborative multi-agent architecture using ontology-grounded graphs to boost logical consistency."
+        }
+      ],
+      "reports": [
+        {
+          "id": "report_default1",
+          "title": "Neuro-Symbolic Attention Routing: Feasibility & Gap Analysis",
+          "type": "novelty_analysis",
+          "content": "# Neuro-Symbolic Attention Routing\n## Novelty & Overlap Analysis\n\nThis synthesis report evaluates the core research idea: **\"Injecting sparse, dynamically updated ontological path embeddings directly into self-attention heads as bias terms\"** against the current literature indexed in this workspace.\n\n### 1. Conceptual Alignment & Overlap\n- **Primary Overlap**: Mercer et al. [1] outlines a structural method to perform sub-linear attention routing. However, their mechanism matches static token clusters rather than dynamic structured graph representations.\n- **Semantic Grounding**: Chen et al. [2] uses multi-agent structures and knowledge graphs to improve reasoning depth, but operates purely as a retrieval-augmented generation (RAG) wrapper on top of frozen LLM heads, rather than injecting knowledge directly into the attention layers.\n\n### 2. Core Differentiators & Unique Novelty\nYour proposed approach bridges the gap between these two methodologies:\n1. **Direct Injection**: Unlike pure RAG [2], you inject ontological representations *directly* into the Transformer self-attention heads as dynamic bias maps.\n2. **Adaptive Ontologies**: Unlike static routing [1], your embeddings are dynamically updated as the knowledge graph expands during inference.\n\n### 3. Estimated Novelty Score: 88/100\nThis idea is highly novel and holds strong potential for top-tier submission (e.g., NeurIPS 2026, ICLR 2027). The primary challenges to address will be the computation latency of real-time graph updating and gradient flow stability in backpropagation.\n\n### 4. Critical Next Steps\n- Build a toy attention mechanism using small sequence lengths (e.g., 512 tokens) with custom bias matrices.\n- Verify if adding the bias terms leads to mathematical divergence in the attention softmax outputs.",
+          "createdAt": "2026-07-08T16:02:00.000Z"
+        }
+      ],
+      "chats": [
+        {
+          "id": "msg_init",
+          "role": "assistant",
+          "content": "Welcome to **Neuro-Symbolic Attention Routing** workspace! I am your IntelliScholar Multi-Agent Research Assistant. \n\nHere are the tools available in your workspace:\n1. **Search**: Search active scientific papers or live news.\n2. **Multi-Agent Chat**: Chat with specialized research agents (Planner, Reviewer, Experimenter, and more).\n3. **Knowledge Graph**: Visualize concepts, authors, datasets, and methods.\n4. **Literature Reviews & Reports**: Generate publication-ready summaries, novelty analyses, and experiment plans.\n\nTo begin, use the search panel to add research papers or upload your own ideas!",
+          "timestamp": "2026-07-08T15:54:01.000Z"
+        },
+        {
+          "id": "msg_user1",
+          "role": "user",
+          "content": "I want to explore injecting sparse knowledge graph path embeddings into self-attention heads as a bias. Can you help me plan this research?",
+          "timestamp": "2026-07-08T15:56:00.000Z"
+        },
+        {
+          "id": "msg_assistant1",
+          "role": "assistant",
+          "content": "As your **Research Planner**, that is a stellar direction! \n\nLet's break down the execution plan:\n1. **Taxonomy & Formulation**: Define exactly how a graph path (e.g., node_A -> relation -> node_B) translates into a $d_k$-dimensional embedding. We can represent this as a learnable path embedding that gets added to the key-query dot product: $Attention(Q, K, V) = \\text{softmax}(\\frac{QK^T}{\\sqrt{d_k}} + M)V$, where $M$ is our sparse ontological bias matrix.\n2. **Sparsity Constraints**: Since a knowledge graph can contain millions of facts, $M$ must be extremely sparse. We should define a retrieval gate that only computes biases for entities active in the current context window.\n3. **Evaluation Targets**: Benchmark on reasoning-intensive long-context benchmarks like *MuSR* or *LongBench* to see if factual recall improves.\n\nShould we draft the formal PyTorch formulation for the custom attention block first?",
+          "timestamp": "2026-07-08T15:57:30.000Z",
+          "citations": ["Scaling Laws and Semantic Properties of Attention Routing Architectures"]
+        }
+      ]
+    }
+  ]
+}
